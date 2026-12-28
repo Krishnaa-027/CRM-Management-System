@@ -2,19 +2,28 @@ const express = require("express")
 const cors = require('cors')
 const dotenv = require("dotenv")
 
+const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db")
+const authRoutes = require("./routes/authRoutes");
+
 
 dotenv.config()
 const app = express();
+app.use(cookieParser()); //token ko get krne k liye
+
 
 app.use(express.json())
 
 connectDB()
 
+
 app.get("/",(req,res)=>{
     res.send("My CRM project API is running...")
 })
 
+
+//Authentication Routes  localhost:5000/api/auth/register
+app.use("/api/auth", authRoutes);
 
 const PORT = process.env.PORT || 5000;
 
