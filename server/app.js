@@ -5,7 +5,9 @@ const dotenv = require("dotenv")
 const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db")
 const authRoutes = require("./routes/authRoutes");
-const leadRoutes = require("./routes/leadRoutes")
+const leadRoutes = require("./routes/leadRoutes");
+const customerRoutes = require("./routes/customerRoutes");
+
 
 
 dotenv.config()
@@ -26,6 +28,7 @@ app.get("/",(req,res)=>{
 //Authentication Routes  localhost:5000/api/auth/register
 app.use("/api/auth", authRoutes);
 app.use("/api/leads", leadRoutes);
+app.use("/api/customers", customerRoutes);
 
 const PORT = process.env.PORT || 5000;
 
